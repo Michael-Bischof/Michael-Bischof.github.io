@@ -1,6 +1,7 @@
 // feedr/index.html. English is in the page itself.
 const TEXTS = {
   de: {
+    parents: "Entwickelt von Eltern für Eltern",
     title: "Feedr: der einfache Still-Tracker",
     h1: "Ein Tap. <em>Schon notiert.</em>",
     lede: "Sieh mit einem Blick, wann dein Baby zuletzt getrunken hat und, falls du stillst, auf welcher Seite. Nicht mehr und nicht weniger.",
@@ -22,6 +23,7 @@ const TEXTS = {
     end: "Der <em>einfachste</em> Still-Tracker", endText: "Für müde Eltern. Keine Diagramme, kein Schnickschnack, kein Abo.",
   },
   es: {
+    parents: "Creada por padres, para padres",
     title: "Feedr: la forma sencilla de apuntar las tomas",
     h1: "Un toque. <em>Toma apuntada.</em>",
     lede: "Mira de un vistazo cuándo comió tu bebé por última vez y, si das el pecho, de qué lado. Ni más ni menos.",
@@ -43,6 +45,7 @@ const TEXTS = {
     end: "La forma <em>más sencilla</em> de apuntar las tomas", endText: "Para madres y padres con sueño. Sin gráficos, sin líos y sin suscripción.",
   },
   fr: {
+    parents: "Créée par des parents, pour des parents",
     title: "Feedr : le carnet de tétées tout simple",
     h1: "Un geste, <em>et c’est noté.</em>",
     lede: "Vois d’un coup d’œil quand ton bébé a mangé pour la dernière fois et, si tu allaites, de quel côté. Ni plus ni moins.",
@@ -64,6 +67,7 @@ const TEXTS = {
     end: "Le carnet de tétées <em>le plus simple</em>", endText: "Pour les parents fatigués. Ni graphiques, ni fouillis, ni abonnement.",
   },
   "pt-BR": {
+    parents: "Criado por pais, para pais",
     title: "Feedr: o jeito simples de registrar mamadas",
     h1: "Um toque. <em>Pronto, anotado.</em>",
     lede: "Veja de relance quando seu bebê mamou pela última vez e, se você amamenta, de que lado. Nem mais, nem menos.",
@@ -85,6 +89,7 @@ const TEXTS = {
     end: "<em>Simples assim:</em> mamou, anotou", endText: "Para mães e pais cansados. Sem gráficos, sem firula, sem assinatura.",
   },
   pl: {
+    parents: "Stworzone przez rodziców dla rodziców",
     title: "Feedr: prosty dziennik karmień",
     h1: "Jeden klik. <em>Karmienie zapisane.</em>",
     lede: "Jedno spojrzenie i wiesz, kiedy było ostatnie karmienie, a jeśli karmisz piersią, także z której strony. Tylko tyle i aż tyle.",
@@ -106,6 +111,7 @@ const TEXTS = {
     end: "<em>Najprostszy</em> dziennik karmień", endText: "Dla zmęczonych rodziców. Bez wykresów, bez bajerów, bez subskrypcji.",
   },
   ja: {
+    parents: "親がつくった、親のためのアプリ",
     title: "Feedr：シンプルな授乳記録",
     h1: "ワンタップで<em>授乳を記録</em>",
     lede: "前回の授乳がいつだったか、母乳の場合は左右どちらだったかも、ひと目でわかります。必要なのは、それだけ。",
@@ -127,6 +133,7 @@ const TEXTS = {
     end: "<em>いちばんシンプルな</em>授乳記録", endText: "寝不足のママとパパへ。グラフなし、ごちゃごちゃなし、サブスクなし。",
   },
   "zh-Hans": {
+    parents: "爸爸妈妈做给爸爸妈妈的 App",
     title: "Feedr：简单的喂奶记录",
     h1: "点一下，<em>就记好了</em>",
     lede: "看一眼，就知道宝宝上次什么时候吃的奶；如果是亲喂，还能知道喂的是哪一侧。不多不少，刚刚好。",
