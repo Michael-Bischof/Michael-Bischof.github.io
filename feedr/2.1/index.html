@@ -154,9 +154,9 @@
   <div class="wall"></div>
   <div class="picker">
     <h3 id="shown" aria-live="polite"></h3>
-    <div class="tabs"><button type="button" data-device="iPhone">iPhone</button><button type="button" data-device="iPhone-Duo-closed">iPhone Duo</button><button type="button" data-device="AppleWatch">Apple Watch</button></div>
+    <div class="tabs"><button type="button" data-device="iPhone-Duo-closed">iPhone Duo</button><button type="button" data-device="iPhone">iPhone</button><button type="button" data-device="AppleWatch">Apple Watch</button></div>
   </div>
-  <div class="shots" id="gallery" data-shots="iPhone" data-numbers="1,2,3,4,5,6" tabindex="0"></div>
+  <div class="shots" id="gallery" data-shots="iPhone-Duo-closed" data-numbers="1,2,3,4,5,6" tabindex="0"></div>
 </div></section>
 
 <section class="band event">
@@ -215,7 +215,7 @@
 // The wall picks the gallery's language only, so the page itself stays readable.
 const gallery = document.querySelector("#gallery");
 const wall = document.querySelector(".wall");
-wall.innerHTML = LANGUAGES.map(l => `<button type="button" lang="${l.code}" data-shots-lang="${l.shots}"><img src="../assets/shots/${l.shots}/iPhone_01.webp" alt="" width="760" height="1652">${l.name}</button>`).join("");
+wall.innerHTML = LANGUAGES.map(l => `<button type="button" lang="${l.code}" data-shots-lang="${l.shots}"><img src="../assets/shots/${l.shots}/iPhone-Duo-closed_01.webp" alt="" width="760" height="1106">${l.name}</button>`).join("");
 const COUNT = { iPhone: "1,2,3,4,5,6", "iPhone-Duo-closed": "1,2,3,4,5,6", AppleWatch: "1,2" };
 function drawGallery() {
   const { lang, shots } = gallery.dataset;
