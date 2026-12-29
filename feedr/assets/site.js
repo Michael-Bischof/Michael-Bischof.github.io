@@ -76,6 +76,12 @@ onLanguage.push(() => document.querySelectorAll("[data-screen]").forEach(img => 
   img.alt = CAPTIONS[language.shots][{ DuoBottle: 4, DuoLock: 1, WatchFace: 1, WatchZoom: 1 }[img.dataset.screen] ?? 0];
 }));
 
+// Apple's App Store badge in the page's language, see assets/badges.
+onLanguage.push(() => document.querySelectorAll("[data-badge]").forEach(img => {
+  img.src = `${document.body.dataset.assets}/badges/${language.code}.svg`;
+  img.alt = text("store");
+}));
+
 // <div class="shots" data-shots="iPhone" data-numbers="2,3"> shows those screenshots in
 // the page's language, or in data-lang (a screenshot folder) if that is set.
 const SIZES = { iPhone: [760, 1652], "iPhone-Duo-closed": [760, 1106], AppleWatch: [416, 496] };
