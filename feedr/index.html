@@ -16,15 +16,21 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
-.hero .stack { gap: 24px; margin-bottom: 40px; }
-/* All sizes are parts of the box's width, so the arrow always meets the widget. */
-.duos { position: relative; width: min(100%, 560px); aspect-ratio: 100 / 113; margin-inline: auto; container-type: inline-size; }
-.duo { position: absolute; top: 0; left: 0; width: 53.5cqi; padding: 1.25cqi; border-radius: 1.67cqi 7.52cqi 7.52cqi 1.67cqi; background: #000; box-shadow: 0 0 0 0.33cqi #4a4d5a, 0 5.02cqi 10.03cqi -3.34cqi #2a2f5c80; }
-.duo + .duo { top: 11.7cqi; left: 24.89cqi; box-shadow: 0 0 0 0.33cqi #6a6d7a, -1.67cqi 2.51cqi 7.52cqi -0.84cqi #000a, 0 5.02cqi 10.03cqi -3.34cqi #2a2f5c80; }
-.duo img { width: 100%; height: auto; border-radius: 0.66cqi 6.36cqi 6.36cqi 0.66cqi; }
-.duo::after { content: ""; position: absolute; top: 4.77cqi; right: 5.02cqi; width: 3.52cqi; height: 3.52cqi; border-radius: 50%; background: #000; }
-.duos svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.duos .watch { position: absolute; top: 50.5cqi; left: 63.5cqi; width: 39.71cqi; max-width: none; height: auto; }
+.hero .stack { gap: 24px; }
+/* All sizes are parts of the box's width, so the magnifier always sits on the complication.
+   The Lock Screen on the left and the watch on the right stick out by the same width.
+   The watch is true to scale: its case is 40 mm wide, a closed iPhone Duo 84.1 mm. */
+.duos { position: relative; width: min(100%, 560px); aspect-ratio: 100 / 83; margin-inline: auto; container-type: inline-size; }
+.duo { position: absolute; top: 0; left: 0; width: 53.6cqi; padding: 1.3cqi; border-radius: 1.7cqi 7.8cqi 7.8cqi 1.7cqi; background: #000; box-shadow: 0 0 0 .35cqi #4a4d5a, 0 5cqi 10cqi -3.5cqi #2a2f5c80; }
+.duo.front { top: 5cqi; left: 23.2cqi; box-shadow: 0 0 0 .35cqi #6a6d7a, 0 2.5cqi 8cqi -1cqi #000a, 0 5cqi 10cqi -3.5cqi #2a2f5c80; }
+.duo img { width: 100%; height: auto; border-radius: .6cqi 6.6cqi 6.6cqi .6cqi; }
+.duo::after { content: ""; position: absolute; top: 4.9cqi; right: 5.2cqi; width: 3.6cqi; height: 3.6cqi; border-radius: 50%; background: #000; }
+.duos .watch { position: absolute; top: 11.1cqi; left: 67.5cqi; width: 36.5cqi; max-width: none; height: auto; }
+/* A glass lens: a see-through rim that blurs what is behind it, light along its edge, a soft reflection on top. */
+.zoom { position: absolute; top: 42.7cqi; left: 83.3cqi; width: 17.6cqi; height: 17.6cqi; padding: 1.1cqi; border-radius: 50%; background: #ffffff2e; -webkit-backdrop-filter: blur(.7cqi) brightness(1.25) saturate(1.6); backdrop-filter: blur(.7cqi) brightness(1.25) saturate(1.6); box-shadow: 0 1.6cqi 4cqi -.4cqi #0009, 0 0 .5cqi #0005; }
+.zoom img { width: 100%; height: 100%; border-radius: 50%; }
+.zoom::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: .28cqi; background: conic-gradient(from -45deg, #fff, #ffffff59 18%, #ffffff40 34%, #ffffffd9 50%, #ffffff40 66%, #ffffff59 82%, #fff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.zoom::after { content: ""; position: absolute; inset: 1.1cqi; border-radius: 50%; background: radial-gradient(ellipse 75% 45% at 36% 10%, #ffffff61, #fff0 70%); box-shadow: inset 0 0 1.1cqi #ffffff4d, inset .25cqi .3cqi .5cqi #ffffff80, inset -.2cqi -.25cqi .5cqi #ffffff40; }
 .free { font-size: 16px; color: var(--soft); }
 .shots { justify-content: space-between; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; width: 100%; }
@@ -43,7 +49,6 @@
 .end img { width: 104px; border-radius: 24px; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-top: 16px; }
-  .hero .stack { margin-bottom: 0; }
   .plans, .story, .faq { grid-template-columns: 1fr; }
   .shots { justify-content: start; }
 }
@@ -63,13 +68,12 @@
       <a class="btn" href="https://apps.apple.com/app/id1639579308" data-t="store">View on the App Store</a>
       <p class="free" data-t="free">Free for iPhone and Apple Watch. No ads, no subscription.</p>
     </div>
-    <!-- Two closed iPhone Duos, the Lock Screen with the widget behind and the app in front, and the watch face. -->
+    <!-- The app in front; behind it the Lock Screen with the widget and the watch, with a magnifier on the complication. -->
     <div class="duos">
       <div class="duo"><img data-screen="DuoLock" src="assets/shots/en-US/DuoLock.webp" alt="" width="760" height="1106"></div>
-      <div class="duo"><img data-screen="DuoHome" src="assets/shots/en-US/DuoHome.webp" alt="" width="760" height="1106"></div>
-      <img class="watch" data-screen="WatchFace" src="assets/shots/en-US/WatchFace.webp" alt="" width="620" height="900">
-      <!-- Made with website/arrow.py: 4 113 13.5 88 2 and 97 111.6 90.9 94 1.7 -->
-      <svg viewBox="0 0 100 113" fill="#d4539d" aria-hidden="true"><g transform="scale(.836)"><path d="M4.37 112.93L4.25 111.74L4.20 110.58L4.20 109.43L4.27 108.28L4.38 107.15L4.55 106.02L4.76 104.90L5.02 103.79L5.32 102.69L5.66 101.60L6.04 100.52L6.46 99.45L6.93 98.41L7.43 97.38L7.98 96.38L8.56 95.40L9.17 94.45L9.82 93.52L10.49 92.63L11.19 91.78L11.90 90.96L12.64 90.18L13.39 89.45L14.17 88.74A1.00 1.00 0 0 0 12.83 87.26L12.02 87.99L11.21 88.78L10.42 89.62L9.66 90.49L8.92 91.40L8.20 92.35L7.51 93.33L6.86 94.34L6.24 95.39L5.66 96.46L5.12 97.56L4.62 98.68L4.16 99.82L3.76 100.98L3.42 102.17L3.15 103.37L2.94 104.58L2.80 105.81L2.74 107.03L2.76 108.26L2.85 109.48L3.03 110.70L3.29 111.90L3.63 113.07A0.38 0.38 0 0 0 4.37 112.93Z"/><path d="M13.28 87.02L12.51 87.23L11.75 87.42L11.01 87.56L10.28 87.65L9.53 87.69L8.77 87.67L7.99 87.62L7.19 87.54A0.70 0.70 0 0 0 6.98 88.92L7.80 89.08L8.63 89.22L9.48 89.31L10.34 89.35L11.20 89.32L12.06 89.24L12.90 89.12L13.72 88.98A1.00 1.00 0 0 0 13.28 87.02Z"/><path d="M12.59 87.58L12.33 88.24L12.07 88.93L11.84 89.64L11.66 90.37L11.54 91.11L11.46 91.85L11.42 92.58L11.41 93.29A0.70 0.70 0 0 0 12.81 93.39L12.89 92.71L13.00 92.04L13.13 91.41L13.31 90.80L13.52 90.21L13.78 89.62L14.08 89.03L14.41 88.42A1.00 1.00 0 0 0 12.59 87.58Z"/></g><path d="M97.32 111.67L97.59 110.86L97.81 110.03L97.98 109.18L98.08 108.33L98.12 107.47L98.11 106.60L98.05 105.74L97.94 104.88L97.77 104.04L97.56 103.20L97.30 102.37L97.01 101.56L96.68 100.76L96.32 99.98L95.94 99.22L95.53 98.48L95.09 97.75L94.63 97.05L94.15 96.37L93.64 95.72L93.12 95.09L92.59 94.49L92.04 93.92L91.49 93.39A0.85 0.85 0 0 0 90.31 94.61L90.84 95.12L91.34 95.64L91.83 96.20L92.31 96.77L92.78 97.38L93.22 98.01L93.65 98.66L94.05 99.33L94.44 100.02L94.79 100.72L95.12 101.44L95.42 102.17L95.69 102.92L95.93 103.67L96.15 104.43L96.34 105.20L96.50 105.97L96.63 106.74L96.73 107.52L96.80 108.31L96.83 109.10L96.82 109.90L96.78 110.71L96.68 111.53A0.32 0.32 0 0 0 97.32 111.67Z"/><path d="M90.10 94.27L90.34 94.91L90.57 95.53L90.76 96.14L90.90 96.75L91.00 97.37L91.06 98.01L91.09 98.68L91.09 99.36A0.59 0.59 0 0 0 92.28 99.40L92.34 98.71L92.38 97.99L92.38 97.27L92.33 96.54L92.23 95.81L92.08 95.10L91.90 94.40L91.70 93.73A0.85 0.85 0 0 0 90.10 94.27Z"/><path d="M90.63 94.80L91.21 94.97L91.82 95.12L92.44 95.25L93.07 95.33L93.70 95.37L94.33 95.36L94.95 95.33L95.55 95.27A0.59 0.59 0 0 0 95.51 94.08L94.92 94.07L94.35 94.05L93.81 93.99L93.28 93.90L92.76 93.77L92.24 93.61L91.72 93.41L91.17 93.20A0.85 0.85 0 0 0 90.63 94.80Z"/></svg>
+      <img class="watch" data-screen="WatchFace" src="assets/shots/en-US/WatchFace.webp" alt="" width="860" height="1500">
+      <div class="duo front"><img data-screen="DuoHome" src="assets/shots/en-US/DuoHome.webp" alt="" width="760" height="1106"></div>
+      <div class="zoom"><img data-screen="WatchZoom" src="assets/shots/en-US/WatchZoom.webp" alt="" width="500" height="500"></div>
     </div>
   </section>
 </div>
