@@ -10,6 +10,7 @@ const COMMON = {
     glance: "Ein Blick genügt, auch im Halbschlaf",
     glanceText: "Auf dem Sperrbildschirm, dem Home-Bildschirm oder der Apple Watch siehst du sofort, wann zuletzt gefüttert wurde.",
     reviews: "Das sagen Eltern",
+    trademarks: "Apple, das Apple Logo, Apple Watch und iPhone sind Marken der Apple Inc., die in den USA und weiteren Ländern eingetragen sind. App Store ist eine Dienstleistungsmarke der Apple Inc.",
   },
   es: {
     language: "Idioma", about: "Sobre Feedr", privacy: "Política de privacidad", contact: "Contacto", made: "Creada por Mike Bischof",
@@ -17,6 +18,7 @@ const COMMON = {
     glance: "Un vistazo basta, incluso entre sueños",
     glanceText: "Consulta la última toma directamente en la pantalla de bloqueo, en la de inicio o en el Apple Watch.",
     reviews: "Lo que dicen los padres",
+    trademarks: "Apple, el logotipo de Apple, Apple Watch y iPhone son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países. App Store es una marca de servicio de Apple Inc.",
   },
   fr: {
     language: "Langue", about: "À propos de Feedr", privacy: "Politique de confidentialité", contact: "Contact", made: "Créée par Mike Bischof",
@@ -24,6 +26,7 @@ const COMMON = {
     glance: "Un coup d’œil suffit, même dans un demi-sommeil",
     glanceText: "Retrouve le dernier repas directement sur l’écran verrouillé, l’écran d’accueil ou l’Apple Watch.",
     reviews: "Ce que disent les parents",
+    trademarks: "Apple, le logo Apple, Apple Watch et iPhone sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. App Store est une marque de service d’Apple Inc.",
   },
   "pt-BR": {
     language: "Idioma", about: "Sobre o Feedr", privacy: "Política de Privacidade", contact: "Contato", made: "Criado por Mike Bischof",
@@ -31,6 +34,7 @@ const COMMON = {
     glance: "Basta uma olhada, até meio dormindo",
     glanceText: "Confira a última mamada direto na Tela Bloqueada, na Tela de Início ou no Apple Watch.",
     reviews: "O que dizem os pais",
+    trademarks: "Apple, o logotipo da Apple, Apple Watch e iPhone são marcas comerciais da Apple Inc., registradas nos EUA e em outros países. App Store é uma marca de serviço da Apple Inc.",
   },
   pl: {
     language: "Język", about: "O Feedr", privacy: "Polityka prywatności", contact: "Kontakt", made: "Autor: Mike Bischof",
@@ -38,6 +42,7 @@ const COMMON = {
     glance: "Wystarczy jedno spojrzenie, nawet w półśnie",
     glanceText: "Ostatnie karmienie sprawdzisz od razu na ekranie blokady, ekranie początkowym albo na Apple Watch.",
     reviews: "Co mówią rodzice",
+    trademarks: "Apple, logo Apple, Apple Watch i iPhone są znakami towarowymi Apple Inc., zarejestrowanymi w Stanach Zjednoczonych i innych krajach. App Store jest znakiem usługowym Apple Inc.",
   },
   ja: {
     language: "言語", about: "Feedrについて", privacy: "プライバシーポリシー", contact: "お問い合わせ", made: "開発者：Mike Bischof",
@@ -45,6 +50,7 @@ const COMMON = {
     glance: "寝ぼけていても、ひと目でわかる",
     glanceText: "前回の授乳を、ロック画面、ホーム画面、Apple Watchですぐに確認できます。",
     reviews: "ママとパパの声",
+    trademarks: "Apple、Appleのロゴ、Apple Watch、iPhoneは、米国およびその他の国で登録されたApple Inc.の商標です。App Storeは、Apple Inc.のサービスマークです。",
   },
   "zh-Hans": {
     language: "语言", about: "关于 Feedr", privacy: "隐私政策", contact: "联系我", made: "开发者：Mike Bischof",
@@ -52,5 +58,6 @@ const COMMON = {
     glance: "半梦半醒，看一眼就够",
     glanceText: "在锁定屏幕、主屏幕或 Apple Watch 上，直接就能看到上次喂奶的时间。",
     reviews: "爸爸妈妈怎么说",
+    trademarks: "Apple、Apple 标志、Apple Watch 和 iPhone 是 Apple Inc. 在美国及其他国家和地区注册的商标。App Store 是 Apple Inc. 的服务标记。",
   },
 };

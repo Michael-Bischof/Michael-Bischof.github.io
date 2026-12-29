@@ -79,7 +79,8 @@ p { margin: 0; text-wrap: pretty; }
 .badge { display: inline-block; margin: 6px 0; border-radius: 9px; line-height: 0; }
 .row .badge { margin: 6px 8px; }
 .badge img, .end .badge img { width: auto; height: 54px; border-radius: 0; }
-.legal { flex-basis: 100%; margin: 0; font-size: 12.5px; line-height: 1.5; }
+/* Apple's trademark notice, well apart from the footer above it */
+.legal { flex-basis: 100%; margin: 88px 0 0; font-size: 12.5px; line-height: 1.5; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Closed iPhone Duos and an Apple Watch */
