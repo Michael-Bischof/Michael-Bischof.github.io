@@ -97,21 +97,30 @@ p { margin: 0; text-wrap: pretty; }
 .one .duo { --u: 1.8657cqi; }
 
 /* App Store reviews that go round, from reviews.js */
-.reviews { overflow: hidden; padding: 44px 0 36px; background: var(--sky); }
+.reviews { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 44px 0 36px; background: var(--sky); }
+.reviews::-webkit-scrollbar { display: none; }
 .reviews h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .reviews:focus-visible { outline-offset: -3px; }
-.reviews ul { display: flex; width: max-content; margin: 0 0 0 20px; padding: 0; list-style: none; animation: reviews 130s linear infinite; }
-.reviews:is(:hover, :focus-visible) ul { animation-play-state: paused; }
-/* The list is in the page twice, so half its width is one full round. */
-@keyframes reviews { to { transform: translateX(-50%); } }
-.reviews li { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; width: max-content; max-width: min(400px, 82vw); margin-right: 20px; padding: 24px 26px; border-radius: 24px; background: #fff; box-shadow: 0 14px 30px -20px #2a2f5c66; }
+.reviews ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: reviews 130s linear infinite; }
+.reviews:is(.held, :focus-visible) ul { animation-play-state: paused; }
+@media (hover: hover) {
+  .reviews { cursor: grab; }
+  .reviews:hover ul { animation-play-state: paused; }
+  .reviews.dragged { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+}
+/* The list is in the page four times, so a quarter of its width is one full round. */
+@keyframes reviews { to { transform: translateX(-25%); } }
+.reviews li { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; width: max-content; max-width: 400px; margin-left: 20px; padding: 24px 26px; border-radius: 24px; background: #fff; box-shadow: 0 14px 30px -20px #2a2f5c66; }
 .reviews .five { color: #f0a400; font-size: 19px; line-height: 1; letter-spacing: .1em; }
 .reviews blockquote { align-self: center; margin: 0; font: 500 20px/1.35 var(--title); text-wrap: balance; }
 .reviews small { color: var(--soft); font-size: 15px; }
-@media (prefers-reduced-motion: reduce) {
-  .reviews { overflow-x: auto; }
-  .reviews ul { animation: none; }
-  .reviews [aria-hidden="true"] { display: none; }
+@media (max-width: 820px) {
+  .reviews { padding: 28px 0 24px; }
+  .reviews ul { animation-duration: 110s; }
+  .reviews li { gap: 7px; max-width: min(250px, 68vw); margin-left: 12px; padding: 15px 17px; border-radius: 18px; }
+  .reviews .five { font-size: 14px; }
+  .reviews blockquote { font-size: 15.5px; }
+  .reviews small { font-size: 13px; }
 }
 
 /* Mike's name in handwriting, white on black */
