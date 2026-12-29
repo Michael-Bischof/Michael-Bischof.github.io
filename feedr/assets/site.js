@@ -70,10 +70,10 @@ document.querySelectorAll(".lang").forEach(label => {
   label.firstElementChild.nextElementSibling.addEventListener("change", e => choose(e.target.value));
 });
 
-// <img data-screen="Home"> shows that screenshot of the app in the page's language.
+// <img data-screen="DuoHome"> shows that screenshot of the app in the page's language.
 onLanguage.push(() => document.querySelectorAll("[data-screen]").forEach(img => {
   img.src = `${document.body.dataset.assets}/shots/${language.shots}/${img.dataset.screen}.webp`;
-  img.alt = CAPTIONS[language.shots][img.dataset.screen === "Bottle" ? 4 : 0];
+  img.alt = CAPTIONS[language.shots][{ Bottle: 4, DuoLock: 1 }[img.dataset.screen] ?? 0];
 }));
 
 // <div class="shots" data-shots="iPhone" data-numbers="2,3"> shows those screenshots in

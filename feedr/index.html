@@ -17,6 +17,13 @@
 <style>
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 28px 80px; }
 .hero .stack { gap: 24px; }
+/* All sizes are parts of the box's width, so the arrow always meets the widget. */
+.duos { position: relative; width: min(100%, 540px); aspect-ratio: 100 / 116; margin-inline: auto; container-type: inline-size; }
+.duo { position: absolute; top: 0; left: 0; width: 64cqi; padding: 1.5cqi; border-radius: 2cqi 9cqi 9cqi 2cqi; background: #000; box-shadow: 0 0 0 .4cqi #4a4d5a, 0 6cqi 12cqi -4cqi #2a2f5c80; }
+.duo + .duo { top: 14cqi; left: 36cqi; box-shadow: 0 0 0 .4cqi #6a6d7a, -2cqi 3cqi 9cqi -1cqi #000a, 0 6cqi 12cqi -4cqi #2a2f5c80; }
+.duo img { width: 100%; height: auto; border-radius: .8cqi 7.6cqi 7.6cqi .8cqi; }
+.duo::after { content: ""; position: absolute; top: 5.7cqi; right: 6cqi; width: 4.2cqi; height: 4.2cqi; border-radius: 50%; background: #000; }
+.duos svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .free { font-size: 16px; color: var(--soft); }
 .shots { justify-content: space-between; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; width: 100%; }
@@ -54,7 +61,13 @@
       <a class="btn" href="https://apps.apple.com/app/id1639579308" data-t="store">View on the App Store</a>
       <p class="free" data-t="free">Free for iPhone and Apple Watch. No ads, no subscription.</p>
     </div>
-    <div class="screen"><img data-screen="Home" src="assets/shots/en-US/Home.webp" alt="" width="760" height="1651"></div>
+    <!-- Two closed iPhone Duos: the Lock Screen with the widget behind, the app in front. -->
+    <div class="duos">
+      <div class="duo"><img data-screen="DuoLock" src="assets/shots/en-US/DuoLock.webp" alt="" width="760" height="1106"></div>
+      <div class="duo"><img data-screen="DuoHome" src="assets/shots/en-US/DuoHome.webp" alt="" width="760" height="1106"></div>
+      <!-- Made with website/arrow.py 4 113 13.5 88 2 -->
+      <svg viewBox="0 0 100 116" fill="#d4539d" aria-hidden="true"><path d="M4.37 112.93L4.25 111.74L4.20 110.58L4.20 109.43L4.27 108.28L4.38 107.15L4.55 106.02L4.76 104.90L5.02 103.79L5.32 102.69L5.66 101.60L6.04 100.52L6.46 99.45L6.93 98.41L7.43 97.38L7.98 96.38L8.56 95.40L9.17 94.45L9.82 93.52L10.49 92.63L11.19 91.78L11.90 90.96L12.64 90.18L13.39 89.45L14.17 88.74A1.00 1.00 0 0 0 12.83 87.26L12.02 87.99L11.21 88.78L10.42 89.62L9.66 90.49L8.92 91.40L8.20 92.35L7.51 93.33L6.86 94.34L6.24 95.39L5.66 96.46L5.12 97.56L4.62 98.68L4.16 99.82L3.76 100.98L3.42 102.17L3.15 103.37L2.94 104.58L2.80 105.81L2.74 107.03L2.76 108.26L2.85 109.48L3.03 110.70L3.29 111.90L3.63 113.07A0.38 0.38 0 0 0 4.37 112.93Z"/><path d="M13.28 87.02L12.51 87.23L11.75 87.42L11.01 87.56L10.28 87.65L9.53 87.69L8.77 87.67L7.99 87.62L7.19 87.54A0.70 0.70 0 0 0 6.98 88.92L7.80 89.08L8.63 89.22L9.48 89.31L10.34 89.35L11.20 89.32L12.06 89.24L12.90 89.12L13.72 88.98A1.00 1.00 0 0 0 13.28 87.02Z"/><path d="M12.59 87.58L12.33 88.24L12.07 88.93L11.84 89.64L11.66 90.37L11.54 91.11L11.46 91.85L11.42 92.58L11.41 93.29A0.70 0.70 0 0 0 12.81 93.39L12.89 92.71L13.00 92.04L13.13 91.41L13.31 90.80L13.52 90.21L13.78 89.62L14.08 89.03L14.41 88.42A1.00 1.00 0 0 0 12.59 87.58Z"/></svg>
+    </div>
   </section>
 </div>
 

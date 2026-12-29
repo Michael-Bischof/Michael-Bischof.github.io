@@ -82,7 +82,7 @@ p { margin: 0; text-wrap: pretty; }
 .screen img { width: 100%; height: auto; }
 
 /* Mike's name in handwriting, white on black */
-.signature { width: 150px; height: auto; margin-top: 6px; }
+.signature { width: 150px; height: auto; margin: 6px 0 0 18px; }
 
 /* Screenshots */
 .shots { display: flex; justify-self: stretch; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px max(20px, calc((100vw - 1160px) / 2)) 26px; margin-inline: calc(-1 * max(20px, (100vw - 1160px) / 2)); scroll-padding-inline: max(20px, calc((100vw - 1160px) / 2)); }
