@@ -1,0 +1,100 @@
+/* Shared by all Feedr pages. Colours and type follow the App Store screenshots. */
+@font-face {
+  font-family: Outfit;
+  src: url(Outfit.ttf) format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #15172c;
+  --soft: #4a4f6b;
+  --blue: #3570d4;
+  --pink: #c23f8a;
+  --sky: #dcecfb;
+  --rose: #fbe1ec;
+  --line: #15172c1f;
+  --title: Outfit, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+}
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: .18em; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.08; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6.4vw, 76px); }
+h2 { font-size: clamp(31px, 4.2vw, 50px); }
+h3 { font-size: 21px; line-height: 1.25; letter-spacing: 0; }
+h1 em, h2 em { font-style: normal; color: var(--blue); }
+p { margin: 0; text-wrap: pretty; }
+:lang(ja) :is(h1, h2), :lang(zh-Hans) :is(h1, h2) { letter-spacing: 0; line-height: 1.25; word-break: auto-phrase; }
+.lede { font-size: clamp(18px, 1.7vw, 21px); color: var(--soft); max-width: 52em; text-wrap: balance; }
+
+.band { padding: clamp(56px, 8vw, 112px) max(20px, calc((100vw - 1160px) / 2)); }
+.sky { background: linear-gradient(var(--sky), var(--rose)); }
+.black { background: #000; color: #fff; }
+.black .lede { color: #b9bccb; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: start; }
+.middle { justify-items: center; text-align: center; }
+.middle p { text-wrap: balance; }
+
+/* Top bar */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px max(20px, calc((100vw - 1160px) / 2));
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 800 24px/1 var(--title); text-decoration: none; letter-spacing: -.02em; }
+.dots { display: inline-flex; gap: .14em; }
+.dots i { width: .72em; height: .72em; border: .1em solid; border-radius: 50%; }
+.dots i:first-child { background: currentColor; }
+.lang { position: relative; display: inline-flex; align-items: center; }
+.lang svg { position: absolute; left: 14px; width: 18px; pointer-events: none; }
+.lang::after { content: ""; position: absolute; right: 16px; width: 7px; height: 7px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; pointer-events: none; }
+.lang select {
+  appearance: none; min-height: 44px; padding: 0 36px 0 40px; font-size: 16px; font-weight: 600; cursor: pointer;
+  border: 1.5px solid currentColor; border-radius: 99px; background: transparent;
+}
+.lang option { color: #15172c; background: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px;
+  border-radius: 99px; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; text-align: center; line-height: 1.25;
+}
+.btn:hover { background: #2c3050; }
+.black .btn { background: #fff; color: #000; }
+.black .btn:hover { background: #dfe2ee; }
+.btn.line, .black .btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* One plain screenshot of the app, with a phone's edge around it */
+.screen { width: min(100%, 330px); margin-inline: auto; padding: 9px; border-radius: 52px; overflow: hidden; background: #000; box-shadow: 0 0 0 2px #4a4d5a, 0 30px 60px -22px #2a2f5c80; }
+.screen img { width: 100%; height: auto; }
+
+/* Mike's name in handwriting, white on black */
+.signature { width: 150px; height: auto; margin-top: 6px; }
+
+/* Screenshots */
+.shots { display: flex; justify-self: stretch; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px max(20px, calc((100vw - 1160px) / 2)) 26px; margin-inline: calc(-1 * max(20px, (100vw - 1160px) / 2)); scroll-padding-inline: max(20px, calc((100vw - 1160px) / 2)); }
+.shots img { flex: none; width: clamp(230px, 24vw, 276px); height: auto; border-radius: 30px; scroll-snap-align: start; box-shadow: 0 0 0 1px var(--line); background: var(--sky); }
+.shots.watch img { width: 208px; border-radius: 46px; box-shadow: 0 0 0 9px #26272c; margin: 9px; background: #000; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding: 26px max(20px, calc((100vw - 1160px) / 2)) 40px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer a, footer span { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="title">Feedr 2.1 preview</title>
+<!-- For Apple's editors only, through the link in the nomination. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.head { position: relative; }
+.head .top { position: absolute; inset: 0 0 auto; z-index: 1; justify-content: flex-end; }
+/* Cuts the black above and below the logo in the video. */
+.head video { width: 100%; aspect-ratio: 3840 / 980; object-fit: cover; object-position: 50% 22%; }
+.head .stack { padding-top: 0; }
+/* A hand-drawn marker stroke, one for each line of text. */
+.head mark { padding: 5px 14px 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ffdf33' d='M11 7.500c1-2 2.500-2.600 5-2.700C82 2.600 140 5.200 208 3.400 272 1.700 330 .8 388 2.200c3 .1 4.200 1.400 3.500 3.800l-4.200 15.500c-.7 2.300-2 3.200-4.500 3.300-62 1.400-120-.4-184 1.400-66 1.800-126 1-190 2.600-3.200.1-4.300-1.500-3.500-4z'/%3E%3Cpath fill='%23ffe44d' fill-opacity='.94' d='M6.500 19.500c.8-2.200 2-3 4.500-3.100 70-2.400 128 .6 196-1.200 66-1.700 124-1.600 187.500-.8 3 0 4 1.500 3.300 3.900l-4.600 15.200c-.7 2.200-2 3-4.400 3-60 .3-118-1.400-180 .2-68 1.700-134-.2-203 1.900-3.300.1-4.500-1.400-3.700-3.900z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; color: #15172c; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* The part for the editorial team stands apart from the title above it. */
+.head .note { margin-top: clamp(40px, 5vw, 64px); color: #b9bccb; font-size: 16px; line-height: 2.1; }
+.head .note br { display: none; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; list-style: none; margin: 0; padding: 0; color: #b9bccb; font-size: 16px; }
+.facts li { display: flex; align-items: center; gap: 28px; }
+.try .lede { text-wrap: pretty; }
+.reviews { overflow: hidden; padding: 44px 0 36px; background: var(--sky); }
+.reviews h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reviews:focus-visible { outline-offset: -3px; }
+.reviews ul { display: flex; width: max-content; margin: 0 0 0 20px; padding: 0; list-style: none; animation: reviews 130s linear infinite; }
+.reviews:is(:hover, :focus-visible) ul { animation-play-state: paused; }
+/* The list is in the page twice, so half its width is one full round. */
+@keyframes reviews { to { transform: translateX(-50%); } }
+.reviews li { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; width: max-content; max-width: min(400px, 82vw); margin-right: 20px; padding: 24px 26px; border-radius: 24px; background: #fff; box-shadow: 0 14px 30px -20px #2a2f5c66; }
+.reviews .five { color: #f0a400; font-size: 19px; line-height: 1; letter-spacing: .1em; }
+.reviews blockquote { align-self: center; margin: 0; font: 500 20px/1.35 var(--title); text-wrap: balance; }
+.reviews small { color: var(--soft); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .reviews { overflow-x: auto; }
+  .reviews ul { animation: none; }
+  .reviews [aria-hidden="true"] { display: none; }
+}
+.try { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.news { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; width: 100%; }
+.news > div { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
+.icon { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 18px; background: linear-gradient(160deg, var(--sky), var(--rose)); }
+.icon svg { height: 41px; fill: currentColor; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.icon .l { fill: none; stroke: currentColor; stroke-width: 4.5; }
+.icon .w { fill: none; stroke: #fff; stroke-width: 3; }
+.icon .c { stroke: #ece6f4; stroke-width: 5; paint-order: stroke; }
+.news p { margin-top: 6px; color: var(--soft); }
+.wall { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; width: 100%; margin-block: 14px 8px; }
+.wall button { display: grid; align-content: start; gap: 10px; padding: 0 0 6px; border: 0; background: none; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.wall img { width: 100%; height: auto; border-radius: 16px; transition: transform .2s; box-shadow: 0 0 0 1px var(--line); }
+.wall button:hover img { transform: translateY(-5px); }
+.wall [aria-pressed=true] img { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--blue); }
+.wall [aria-pressed=true] { color: var(--blue); }
+.picker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; width: 100%; margin-top: 26px; }
+.picker h3 { font-size: 28px; }
+.tabs { display: inline-flex; padding: 4px; border-radius: 99px; background: #ffffffb0; }
+.tabs button { min-height: 44px; padding: 6px 18px; border: 0; border-radius: 99px; background: none; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.tabs [aria-pressed=true] { background: var(--ink); color: #fff; }
+#gallery { min-height: 380px; align-items: start; }
+.event { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+.card { container-type: inline-size; overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px #2a2f5c66; }
+.media { position: relative; background: #000; color: #fff; }
+.media video { width: 100%; aspect-ratio: 16 / 9; }
+.over { position: absolute; inset: auto 0 0; display: grid; gap: .8cqi; padding: 4cqi; line-height: 1.25; }
+.over small { font-size: max(11px, 2.7cqi); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; opacity: .8; }
+.over strong { font-size: max(17px, 4.2cqi); font-weight: 650; }
+.over span { font-size: max(13px, 3.2cqi); opacity: .85; }
+.app { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 4cqi; line-height: 1.3; }
+.app img { width: 56px; height: 56px; border-radius: 13px; }
+.app strong, .app span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app strong { font-weight: 550; } .app span { font-size: 15px; color: var(--soft); }
+.app b { padding: 6px 18px; border-radius: 99px; background: #eef0f6; color: #0a6cdb; font-size: 15px; }
+.event .stack { gap: 14px; }
+.maker { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 72px; }
+.maker .stack { gap: 18px; font-size: 19px; color: #d5d8e4; }
+.maker h2 { color: #fff; }
+.maker aside { display: grid; gap: 10px; align-content: center; color: #b9bccb; }
+.maker aside b { display: flex; align-items: center; gap: 16px; font: 600 84px/1 var(--title); color: #fff; }
+.maker aside svg { width: 66px; height: 66px; fill: #ffc83d; }
+#recording video { width: min(100%, 420px); max-height: 80vh; border-radius: 30px; margin-inline: auto; background: #000; }
+.end p { overflow-wrap: anywhere; }
+@media (max-width: 960px) { .wall { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 820px) {
+  .head { padding-top: 64px; }
+  .head .note br { display: inline; }
+  .head mark { padding-inline: 8px; letter-spacing: -.012em; }
+  .head video { aspect-ratio: 2100 / 760; object-position: 50% 48%; }
+  .try, .news, .event, .maker { grid-template-columns: 1fr; }
+  .wall { gap: 14px 10px; } .wall button { font-size: 13px; }
+  .wall img { border-radius: 11px; }
+  .tabs button { padding-inline: 14px; font-size: 15px; }
+}
+</style>
+</head>
+<body data-assets="../assets">
+
+<section class="black head">
+  <header class="top">
+    <label class="lang"></label>
+  </header>
+  <video src="../assets/header.mp4" poster="../assets/header.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="band stack middle">
+    <h1 data-t="h1">New update, made for even more parents</h1>
+    <p class="lede" data-t="lede">Version 2.1 adds bottle feeding and six new languages, so more families than ever can use Feedr.</p>
+    <p class="note" data-t="note"><mark>A preview for the App Store editorial team.</mark> <br>The update is planned for {date:2027-01-20}.</p>
+    <div class="row" style="justify-content:center">
+      <a class="btn" href="#languages" data-t="see">See the screenshots in 8 languages</a>
+      <a class="btn line" href="../assets/Feedr-2.1.zip" download data-t="zip">Download everything (ZIP, 32 MB)</a>
+    </div>
+    <ul class="facts" data-t="facts"><li>iPhone and Apple Watch</li><li>Free, with a one-time Pro purchase</li><li>No ads, no subscription</li></ul>
+  </div>
+</section>
+
+<main>
+<!-- Real App Store reviews, word for word and in the language they were written in. -->
+<section class="reviews" tabindex="0" aria-labelledby="reviews">
+  <h2 id="reviews" data-t="reviews">What parents say</h2>
+  <ul>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“This is the best of the best. No ‘advice’, no line charts or diagrams, no feeding plan or monthly fee, just what you need and nothing more.”</blockquote><small data-region="GB" data-year="2024"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“The watch feature is a lifesaver…”</blockquote><small data-region="US" data-year="2025"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“This is the first app I have ever rated, but felt the need to review it for other moms. This app has been a lifesaver for peace of mind…”</blockquote><small data-region="CA" data-year="2024"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“I would rate this higher than 5 stars if that was possible!”</blockquote><small data-region="AU" data-year="2024"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“Delete the other apps that are stressing you out and switch to Feedr”</blockquote><small data-region="US" data-year="2026"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“…I’m mom of 5 and this app is my salvation”</blockquote><small data-region="US" data-year="2026"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“…being able to just pay a small one off fee for use it is such a refreshing change to all the subscription based models out there.”</blockquote><small data-region="AU" data-year="2026"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“This app does one thing and it does it perfectly!”</blockquote><small data-region="US" data-year="2022"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="de">„Wir haben 10 Apps ausprobiert, alle machen viel mehr als sie sollen und sind unnötig komplex. Diese App ist einfach gut designed!“</blockquote><small data-region="DE" data-year="2025"></small></li>
+    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“Thank you for making new mom life just a little easier.”</blockquote><small data-region="US" data-year="2024"></small></li>
+  </ul>
+</section>
+
+<section class="sky"><div class="band try">
+  <div class="stack">
+    <h2 data-t="n1">Bottle feeding</h2>
+    <p class="lede" data-t="n1t">Parents loved how easy it is to track breastfeeding with Feedr, and wanted something just as simple for bottles. Now it’s here: one tap is all it takes, in the app, in widgets or on Apple Watch.</p>
+  </div>
+  <div class="screen"><img data-screen="Bottle" src="../assets/shots/en-US/Bottle.webp" alt="" width="760" height="1651"></div>
+</div></section>
+
+<!-- Shows by itself as soon as there is a feedr/assets/recording.mp4. -->
+<section class="band stack middle" id="recording" hidden>
+  <h2 data-t="recording">Feedr in action</h2>
+  <video controls playsinline preload="metadata"></video>
+</section>
+
+<section class="band stack">
+  <h2 data-t="new">Also new in 2.1</h2>
+  <div class="news">
+    <div><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="l"><path d="M13 38v9l10-9h2"/><path d="M25 38h-9a11 11 0 0 1-11-11v-7A11 11 0 0 1 16 9h15a11 11 0 0 1 11 11v3"/><path d="m16 30 7-15 7 15m-12-4h10" stroke-width="3.4"/></g><path d="M37 26h12a11 11 0 0 1 11 11v5a11 11 0 0 1-11 11h-1v8l-9-8h-2a11 11 0 0 1-11-11v-5a11 11 0 0 1 11-11z"/><path class="w" d="M43 30.500v3M34.500 35.500h17M38 36c1.500 6 6 10 12 11.500M48 36c-1.500 6-6 10-12 11.500"/></svg></span><div><h3 data-t="n2">Six new languages</h3><p data-t="n2t">Spanish, French, Brazilian Portuguese, Polish, Japanese and Simplified Chinese join English and German.</p></div></div>
+    <div><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="23" y="6" width="18" height="32" rx="9"/><path class="l" d="M14 28v2a18 18 0 0 0 36 0v-2M32 48v9M22 57h20"/></svg></span><div><h3 data-t="n3">Siri, Shortcuts and Control Center</h3><p data-t="n3t">For when your hands are full.</p></div></div>
+    <div><span class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="l" x="4" y="14" width="56" height="36" rx="10"/><path class="l" d="M14 25h17"/><rect x="12" y="33" width="18.500" height="9" rx="4.500"/><rect x="33.500" y="33" width="18.500" height="9" rx="4.500"/></svg></span><div><h3 data-t="n4">Track right from your Home Screen</h3><p data-t="n4t">The wide widget now has Left and Right buttons, so there’s no need to open the app (Feedr Pro).</p></div></div>
+    <div><span class="icon"><svg viewBox="0 0 84 64" aria-hidden="true"><path d="m13 16 2.500-9h13l2.500 9zM13 48l2.500 9h13l2.500-9z"/><rect class="l" x="8" y="17" width="28" height="30" rx="8"/><rect x="38" y="25" width="3.500" height="8" rx="1.500"/><path class="c" d="M52 53a10 10 0 0 1-1.500-19.900A14 14 0 0 1 77 32.500 10.500 10.500 0 0 1 73 53z"/></svg></span><div><h3 data-t="n5">Better on Apple Watch and in sync</h3><p data-t="n5t">Improved complications, and improved syncing with your partner.</p></div></div>
+  </div>
+</section>
+
+<section class="sky" id="languages"><div class="band stack">
+  <h2 data-t="langs">One app, eight languages</h2>
+  <p class="lede" data-t="langsText">I’m so happy that even more parents can now use Feedr in their own language. The app, the widgets, the Apple Watch app and the App Store page are all translated. Choose a language to see its screenshots.</p>
+  <div class="wall"></div>
+  <div class="picker">
+    <h3 id="shown" aria-live="polite"></h3>
+    <div class="tabs"><button type="button" data-device="iPhone">iPhone</button><button type="button" data-device="iPhone-Duo-closed">iPhone Duo</button><button type="button" data-device="AppleWatch">Apple Watch</button></div>
+  </div>
+  <div class="shots" id="gallery" data-shots="iPhone" data-numbers="1,2,3,4,5,6" tabindex="0"></div>
+</div></section>
+
+<section class="band event">
+  <!-- The event card as on the App Store: Apple puts the badge, name and short description on the video. -->
+  <div class="card">
+    <div class="media">
+      <video src="../assets/event.mp4" poster="../assets/event.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="over"><small data-t="badge">Major Update</small><strong data-t="eventName">Feedr Now Supports Bottles Too</strong><span data-t="eventShort">Log a bottle in one tap, even half asleep</span></div>
+    </div>
+    <div class="app"><img src="../assets/icon.png" alt="" width="56" height="56"><div><strong data-t="appName">Feedr: Breastfeeding Tracker</strong><span data-t="appSubtitle">Baby Feeding Log with One Tap</span></div><b data-t="get" aria-hidden="true">GET</b></div>
+  </div>
+  <div class="stack">
+    <h2 data-t="event">In-App Event for the launch</h2>
+    <p class="lede" data-t="eventText">Nursing, bottle or both: one tap logs every feed, in the app, in widgets or on Apple Watch. No fuss, no pressure.</p>
+  </div>
+</section>
+
+<section class="black"><div class="band maker">
+  <div class="stack">
+    <h2 data-t="maker">Made by a tired dad</h2>
+    <p data-t="maker1">I’m a solo developer and a dad. When our daughter was born, we were too tired to remember when she last ate or which side was next. Every app we found tracked everything: diapers, sleep, teeth.</p>
+    <p data-t="maker2">So I built the opposite, made for 3 a.m.: one tap, a dark Night Mode, a Lock Screen widget and an Apple Watch app.</p>
+    <img class="signature" src="../assets/signature.webp" alt="Mike">
+  </div>
+  <aside>
+    <b><span id="stars">4.8</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.150 6.600 7.250.950-5.300 5.050 1.330 7.200L12 18.100l-6.430 3.500 1.330-7.200L1.600 9.350l7.250-.950z"/></svg></b>
+    <span data-t="rating">107 ratings worldwide ({date:2026-12-28})</span>
+  </aside>
+</div></section>
+
+<section class="band stack middle end">
+  <h2 data-t="ask">Need something else?</h2>
+  <p class="lede" data-t="askText">Artwork or an answer: write to me at {mail}</p>
+  <div class="row" style="justify-content:center">
+    <a class="btn" href="../assets/Feedr-2.1.zip" download data-t="zip">Download everything (ZIP, 32 MB)</a>
+    <a class="btn line" href="https://apps.apple.com/app/id1639579308" data-t="store">View on the App Store</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span data-t="made">Made by Mike Bischof</span>
+  <nav>
+    <a href="../index.html" data-page="../index.html" data-t="about">About Feedr</a>
+    <a href="../../Feedr_privacy_policy.html" data-page="../../Feedr_privacy_policy.html" data-t="privacy">Privacy policy</a>
+  </nav>
+</footer>
+
+<script src="../assets/captions.js"></script>
+<script src="../texts/common.js"></script>
+<script src="../texts/preview.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+// The wall picks the gallery's language only, so the page itself stays readable.
+const gallery = document.querySelector("#gallery");
+const wall = document.querySelector(".wall");
+wall.innerHTML = LANGUAGES.map(l => `<button type="button" lang="${l.code}" data-shots-lang="${l.shots}"><img src="../assets/shots/${l.shots}/iPhone_01.webp" alt="" width="760" height="1652">${l.name}</button>`).join("");
+const COUNT = { iPhone: "1,2,3,4,5,6", "iPhone-Duo-closed": "1,2,3,4,5,6", AppleWatch: "1,2" };
+function drawGallery() {
+  const { lang, shots } = gallery.dataset;
+  wall.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.shotsLang === lang));
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.device === shots));
+  const picked = LANGUAGES.find(l => l.shots === lang);
+  const shown = document.querySelector("#shown");
+  shown.textContent = picked.name;
+  shown.lang = picked.code;
+  drawShots(gallery);
+  gallery.scrollLeft = 0;
+}
+wall.addEventListener("click", e => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  gallery.dataset.lang = button.dataset.shotsLang;
+  drawGallery();
+});
+document.querySelector(".tabs").addEventListener("click", e => {
+  const { device } = e.target.dataset;
+  if (!device) return;
+  gallery.dataset.shots = device;
+  gallery.dataset.numbers = COUNT[device];
+  drawGallery();
+});
+// The reviews once more, so that they can go round without a gap.
+const reviews = document.querySelector(".reviews ul");
+reviews.append(...[...reviews.children].map(li => {
+  const copy = li.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  return copy;
+}));
+
+onLanguage.push(() => {
+  const regions = new Intl.DisplayNames(language.code, { type: "region" });
+  reviews.querySelectorAll("small").forEach(el => { el.textContent = `${regions.of(el.dataset.region)}, ${el.dataset.year}`; });
+  gallery.dataset.lang = language.shots;
+  drawGallery();
+  document.querySelector("#stars").textContent = new Intl.NumberFormat(language.shots, { minimumFractionDigits: 1 }).format(4.8);
+});
+
+const recording = document.querySelector("#recording video");
+recording.addEventListener("loadedmetadata", () => { document.querySelector("#recording").hidden = false; });
+recording.src = "../assets/recording.mp4";
+
+show();
+</script>
+</body>
+</html>
