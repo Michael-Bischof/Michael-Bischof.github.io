@@ -77,9 +77,42 @@ p { margin: 0; text-wrap: pretty; }
 .btn.line, .black .btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* One plain screenshot of the app, with a phone's edge around it */
-.screen { width: min(100%, 330px); margin-inline: auto; padding: 9px; border-radius: 52px; overflow: hidden; background: #000; box-shadow: 0 0 0 2px #4a4d5a, 0 30px 60px -22px #2a2f5c80; }
-.screen img { width: 100%; height: auto; }
+/* Closed iPhone Duos and an Apple Watch */
+/* All sizes are parts of the box's width, so the magnifier always sits on the complication.
+   The Lock Screen on the left and the watch on the right stick out by the same width.
+   The watch is true to scale: its case is 40 mm wide, a closed iPhone Duo 84.1 mm. */
+.duos { position: relative; width: min(100%, 560px); aspect-ratio: 100 / 83; margin-inline: auto; container-type: inline-size; }
+.duo { --u: 1cqi; position: absolute; top: 0; left: 0; width: calc(53.6 * var(--u)); padding: calc(1.3 * var(--u)); border-radius: calc(1.7 * var(--u)) calc(7.8 * var(--u)) calc(7.8 * var(--u)) calc(1.7 * var(--u)); background: #000; box-shadow: 0 0 0 calc(.35 * var(--u)) #4a4d5a, 0 calc(5 * var(--u)) calc(10 * var(--u)) calc(-3.5 * var(--u)) #2a2f5c80; }
+.duo.front { top: calc(5 * var(--u)); left: calc(23.2 * var(--u)); box-shadow: 0 0 0 calc(.35 * var(--u)) #6a6d7a, 0 calc(2.5 * var(--u)) calc(8 * var(--u)) calc(-1 * var(--u)) #000a, 0 calc(5 * var(--u)) calc(10 * var(--u)) calc(-3.5 * var(--u)) #2a2f5c80; }
+.duo img { width: 100%; height: auto; border-radius: calc(.6 * var(--u)) calc(6.6 * var(--u)) calc(6.6 * var(--u)) calc(.6 * var(--u)); }
+.duo::after { content: ""; position: absolute; top: calc(4.9 * var(--u)); right: calc(5.2 * var(--u)); width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); border-radius: 50%; background: #000; }
+.duos .watch { position: absolute; top: 11.1cqi; left: 67.5cqi; width: 36.5cqi; max-width: none; height: auto; }
+/* A glass lens: a see-through rim that blurs what is behind it, light along its edge, a soft reflection on top. */
+.zoom { position: absolute; top: 42.7cqi; left: 83.3cqi; width: 17.6cqi; height: 17.6cqi; padding: 1.1cqi; border-radius: 50%; background: #ffffff2e; -webkit-backdrop-filter: blur(.7cqi) brightness(1.25) saturate(1.6); backdrop-filter: blur(.7cqi) brightness(1.25) saturate(1.6); box-shadow: 0 1.6cqi 4cqi -.4cqi #0009, 0 0 .5cqi #0005; }
+.zoom img { width: 100%; height: 100%; border-radius: 50%; }
+.zoom::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: .28cqi; background: conic-gradient(from -45deg, #fff, #ffffff59 18%, #ffffff40 34%, #ffffffd9 50%, #ffffff40 66%, #ffffff59 82%, #fff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.zoom::after { content: ""; position: absolute; inset: 1.1cqi; border-radius: 50%; background: radial-gradient(ellipse 75% 45% at 36% 10%, #ffffff61, #fff0 70%); box-shadow: inset 0 0 1.1cqi #ffffff4d, inset .25cqi .3cqi .5cqi #ffffff80, inset -.2cqi -.25cqi .5cqi #ffffff40; }
+/* One phone alone. */
+.duos.one { width: min(100%, 320px); aspect-ratio: 53.6 / 76.8; }
+.one .duo { --u: 1.8657cqi; }
+
+/* App Store reviews that go round, from reviews.js */
+.reviews { overflow: hidden; padding: 44px 0 36px; background: var(--sky); }
+.reviews h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reviews:focus-visible { outline-offset: -3px; }
+.reviews ul { display: flex; width: max-content; margin: 0 0 0 20px; padding: 0; list-style: none; animation: reviews 130s linear infinite; }
+.reviews:is(:hover, :focus-visible) ul { animation-play-state: paused; }
+/* The list is in the page twice, so half its width is one full round. */
+@keyframes reviews { to { transform: translateX(-50%); } }
+.reviews li { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; width: max-content; max-width: min(400px, 82vw); margin-right: 20px; padding: 24px 26px; border-radius: 24px; background: #fff; box-shadow: 0 14px 30px -20px #2a2f5c66; }
+.reviews .five { color: #f0a400; font-size: 19px; line-height: 1; letter-spacing: .1em; }
+.reviews blockquote { align-self: center; margin: 0; font: 500 20px/1.35 var(--title); text-wrap: balance; }
+.reviews small { color: var(--soft); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .reviews { overflow-x: auto; }
+  .reviews ul { animation: none; }
+  .reviews [aria-hidden="true"] { display: none; }
+}
 
 /* Mike's name in handwriting, white on black */
 .signature { width: 150px; height: auto; margin: 6px 0 0 18px; }

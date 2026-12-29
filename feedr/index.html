@@ -13,24 +13,12 @@
 <meta property="og:description" content="One tap to log a feed. One glance to see when your baby last fed.">
 <meta property="og:image" content="https://michael-bischof.github.io/feedr/assets/icon.png">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 28px 56px; }
 .hero .stack { gap: 24px; }
-/* All sizes are parts of the box's width, so the magnifier always sits on the complication.
-   The Lock Screen on the left and the watch on the right stick out by the same width.
-   The watch is true to scale: its case is 40 mm wide, a closed iPhone Duo 84.1 mm. */
-.duos { position: relative; width: min(100%, 560px); aspect-ratio: 100 / 83; margin-inline: auto; container-type: inline-size; }
-.duo { position: absolute; top: 0; left: 0; width: 53.6cqi; padding: 1.3cqi; border-radius: 1.7cqi 7.8cqi 7.8cqi 1.7cqi; background: #000; box-shadow: 0 0 0 .35cqi #4a4d5a, 0 5cqi 10cqi -3.5cqi #2a2f5c80; }
-.duo.front { top: 5cqi; left: 23.2cqi; box-shadow: 0 0 0 .35cqi #6a6d7a, 0 2.5cqi 8cqi -1cqi #000a, 0 5cqi 10cqi -3.5cqi #2a2f5c80; }
-.duo img { width: 100%; height: auto; border-radius: .6cqi 6.6cqi 6.6cqi .6cqi; }
-.duo::after { content: ""; position: absolute; top: 4.9cqi; right: 5.2cqi; width: 3.6cqi; height: 3.6cqi; border-radius: 50%; background: #000; }
-.duos .watch { position: absolute; top: 11.1cqi; left: 67.5cqi; width: 36.5cqi; max-width: none; height: auto; }
-/* A glass lens: a see-through rim that blurs what is behind it, light along its edge, a soft reflection on top. */
-.zoom { position: absolute; top: 42.7cqi; left: 83.3cqi; width: 17.6cqi; height: 17.6cqi; padding: 1.1cqi; border-radius: 50%; background: #ffffff2e; -webkit-backdrop-filter: blur(.7cqi) brightness(1.25) saturate(1.6); backdrop-filter: blur(.7cqi) brightness(1.25) saturate(1.6); box-shadow: 0 1.6cqi 4cqi -.4cqi #0009, 0 0 .5cqi #0005; }
-.zoom img { width: 100%; height: 100%; border-radius: 50%; }
-.zoom::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: .28cqi; background: conic-gradient(from -45deg, #fff, #ffffff59 18%, #ffffff40 34%, #ffffffd9 50%, #ffffff40 66%, #ffffff59 82%, #fff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.zoom::after { content: ""; position: absolute; inset: 1.1cqi; border-radius: 50%; background: radial-gradient(ellipse 75% 45% at 36% 10%, #ffffff61, #fff0 70%); box-shadow: inset 0 0 1.1cqi #ffffff4d, inset .25cqi .3cqi .5cqi #ffffff80, inset -.2cqi -.25cqi .5cqi #ffffff40; }
+/* Goes on in the colour the top ends with. */
+.reviews { background: var(--rose); }
 .free { font-size: 16px; color: var(--soft); }
 .shots { justify-content: space-between; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; width: 100%; }
@@ -79,6 +67,11 @@
 </div>
 
 <main>
+<section class="reviews" tabindex="0" aria-labelledby="reviews">
+  <h2 id="reviews" data-t="reviews">What parents say</h2>
+  <ul></ul>
+</section>
+
 <section class="band stack">
   <h2 data-t="glance">One glance, even half asleep</h2>
   <p class="lede" data-t="glanceText">Check the last feeding right on your Lock Screen, Home Screen or Apple Watch.</p>
@@ -142,9 +135,10 @@
 </footer>
 
 <script src="assets/captions.js"></script>
-<script src="texts/common.js"></script>
-<script src="texts/landing.js"></script>
-<script src="assets/site.js"></script>
+<script src="texts/common.js?v=2"></script>
+<script src="texts/landing.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+<script src="assets/reviews.js"></script>
 <script>show();</script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <style>
 .head { position: relative; }
 .head .top { position: absolute; inset: 0 0 auto; z-index: 1; justify-content: flex-end; }
@@ -23,22 +23,8 @@
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; list-style: none; margin: 0; padding: 0; color: #b9bccb; font-size: 16px; }
 .facts li { display: flex; align-items: center; gap: 28px; }
 .try .lede { text-wrap: pretty; }
-.reviews { overflow: hidden; padding: 44px 0 36px; background: var(--sky); }
-.reviews h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.reviews:focus-visible { outline-offset: -3px; }
-.reviews ul { display: flex; width: max-content; margin: 0 0 0 20px; padding: 0; list-style: none; animation: reviews 130s linear infinite; }
-.reviews:is(:hover, :focus-visible) ul { animation-play-state: paused; }
-/* The list is in the page twice, so half its width is one full round. */
-@keyframes reviews { to { transform: translateX(-50%); } }
-.reviews li { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; width: max-content; max-width: min(400px, 82vw); margin-right: 20px; padding: 24px 26px; border-radius: 24px; background: #fff; box-shadow: 0 14px 30px -20px #2a2f5c66; }
-.reviews .five { color: #f0a400; font-size: 19px; line-height: 1; letter-spacing: .1em; }
-.reviews blockquote { align-self: center; margin: 0; font: 500 20px/1.35 var(--title); text-wrap: balance; }
-.reviews small { color: var(--soft); font-size: 15px; }
-@media (prefers-reduced-motion: reduce) {
-  .reviews { overflow-x: auto; }
-  .reviews ul { animation: none; }
-  .reviews [aria-hidden="true"] { display: none; }
-}
+.try.flip { padding-top: 0; }
+.try.flip .stack { order: 1; }
 .try { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .news { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; width: 100%; }
 .news > div { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
@@ -89,6 +75,7 @@
   .head mark { padding-inline: 8px; letter-spacing: -.012em; }
   .head video { aspect-ratio: 2100 / 760; object-position: 50% 48%; }
   .try, .news, .event, .maker { grid-template-columns: 1fr; }
+  .try.flip .stack { order: 0; }
   .wall { gap: 14px 10px; } .wall button { font-size: 13px; }
   .wall img { border-radius: 11px; }
   .tabs button { padding-inline: 14px; font-size: 15px; }
@@ -115,21 +102,9 @@
 </section>
 
 <main>
-<!-- Real App Store reviews, word for word and in the language they were written in. -->
 <section class="reviews" tabindex="0" aria-labelledby="reviews">
   <h2 id="reviews" data-t="reviews">What parents say</h2>
-  <ul>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“This is the best of the best. No ‘advice’, no line charts or diagrams, no feeding plan or monthly fee, just what you need and nothing more.”</blockquote><small data-region="GB" data-year="2024"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“The watch feature is a lifesaver…”</blockquote><small data-region="US" data-year="2025"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“This is the first app I have ever rated, but felt the need to review it for other moms. This app has been a lifesaver for peace of mind…”</blockquote><small data-region="CA" data-year="2024"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“I would rate this higher than 5 stars if that was possible!”</blockquote><small data-region="AU" data-year="2024"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“Delete the other apps that are stressing you out and switch to Feedr”</blockquote><small data-region="US" data-year="2026"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“…I’m mom of 5 and this app is my salvation”</blockquote><small data-region="US" data-year="2026"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“…being able to just pay a small one off fee for use it is such a refreshing change to all the subscription based models out there.”</blockquote><small data-region="AU" data-year="2026"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“This app does one thing and it does it perfectly!”</blockquote><small data-region="US" data-year="2022"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="de">„Wir haben 10 Apps ausprobiert, alle machen viel mehr als sie sollen und sind unnötig komplex. Diese App ist einfach gut designed!“</blockquote><small data-region="DE" data-year="2025"></small></li>
-    <li><span class="five" role="img" aria-label="5/5">★★★★★</span><blockquote lang="en">“Thank you for making new mom life just a little easier.”</blockquote><small data-region="US" data-year="2024"></small></li>
-  </ul>
+  <ul></ul>
 </section>
 
 <section class="sky"><div class="band try">
@@ -137,7 +112,19 @@
     <h2 data-t="n1">Bottle feeding</h2>
     <p class="lede" data-t="n1t">Parents loved how easy it is to track breastfeeding with Feedr, and wanted something just as simple for bottles. Now it’s here: one tap is all it takes, in the app, in widgets or on Apple Watch.</p>
   </div>
-  <div class="screen"><img data-screen="Bottle" src="../assets/shots/en-US/Bottle.webp" alt="" width="760" height="1651"></div>
+  <div class="duos one"><div class="duo"><img data-screen="DuoBottle" src="../assets/shots/en-US/DuoBottle.webp" alt="" width="760" height="1106"></div></div>
+</div>
+<div class="band try flip">
+  <div class="stack">
+    <h2 data-t="glance">One glance, even half asleep</h2>
+    <p class="lede" data-t="glanceText">Check the last feeding right on your Lock Screen, Home Screen or Apple Watch.</p>
+  </div>
+  <div class="duos">
+    <div class="duo"><img data-screen="DuoLock" src="../assets/shots/en-US/DuoLock.webp" alt="" width="760" height="1106"></div>
+    <img class="watch" data-screen="WatchFace" src="../assets/shots/en-US/WatchFace.webp" alt="" width="860" height="1500">
+    <div class="duo front"><img data-screen="DuoHome" src="../assets/shots/en-US/DuoHome.webp" alt="" width="760" height="1106"></div>
+    <div class="zoom"><img data-screen="WatchZoom" src="../assets/shots/en-US/WatchZoom.webp" alt="" width="500" height="500"></div>
+  </div>
 </div></section>
 
 <!-- Shows by itself as soon as there is a feedr/assets/recording.mp4. -->
@@ -214,9 +201,10 @@
 </footer>
 
 <script src="../assets/captions.js"></script>
-<script src="../texts/common.js"></script>
-<script src="../texts/preview.js"></script>
-<script src="../assets/site.js"></script>
+<script src="../texts/common.js?v=2"></script>
+<script src="../texts/preview.js?v=2"></script>
+<script src="../assets/site.js?v=2"></script>
+<script src="../assets/reviews.js"></script>
 <script>
 // The wall picks the gallery's language only, so the page itself stays readable.
 const gallery = document.querySelector("#gallery");
@@ -247,17 +235,7 @@ document.querySelector(".tabs").addEventListener("click", e => {
   gallery.dataset.numbers = COUNT[device];
   drawGallery();
 });
-// The reviews once more, so that they can go round without a gap.
-const reviews = document.querySelector(".reviews ul");
-reviews.append(...[...reviews.children].map(li => {
-  const copy = li.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true");
-  return copy;
-}));
-
 onLanguage.push(() => {
-  const regions = new Intl.DisplayNames(language.code, { type: "region" });
-  reviews.querySelectorAll("small").forEach(el => { el.textContent = `${regions.of(el.dataset.region)}, ${el.dataset.year}`; });
   gallery.dataset.lang = language.shots;
   drawGallery();
   document.querySelector("#stars").textContent = new Intl.NumberFormat(language.shots, { minimumFractionDigits: 1 }).format(4.8);
