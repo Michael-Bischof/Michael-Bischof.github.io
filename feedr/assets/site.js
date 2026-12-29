@@ -73,7 +73,7 @@ document.querySelectorAll(".lang").forEach(label => {
 // <img data-screen="DuoHome"> shows that screenshot of the app in the page's language.
 onLanguage.push(() => document.querySelectorAll("[data-screen]").forEach(img => {
   img.src = `${document.body.dataset.assets}/shots/${language.shots}/${img.dataset.screen}.webp`;
-  img.alt = CAPTIONS[language.shots][{ Bottle: 4, DuoLock: 1 }[img.dataset.screen] ?? 0];
+  img.alt = CAPTIONS[language.shots][{ Bottle: 4, DuoLock: 1, WatchFace: 1 }[img.dataset.screen] ?? 0];
 }));
 
 // <div class="shots" data-shots="iPhone" data-numbers="2,3"> shows those screenshots in
