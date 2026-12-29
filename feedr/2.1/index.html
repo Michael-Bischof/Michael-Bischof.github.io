@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=6">
 <style>
 .head { position: relative; }
 .head .top { position: absolute; inset: 0 0 auto; z-index: 1; justify-content: flex-end; }
@@ -23,8 +23,12 @@
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; list-style: none; margin: 0; padding: 0; color: #b9bccb; font-size: 16px; }
 .facts li { display: flex; align-items: center; gap: 28px; }
 .try .lede { text-wrap: pretty; }
-.try.flip { padding-top: 0; }
-.try.flip .stack { order: 1; }
+.framed { justify-self: center; width: min(100%, 330px); height: auto; }
+.glance { padding-top: 0; }
+.glance .stack { justify-items: center; margin-bottom: 44px; text-align: center; }
+.devices { --h: clamp(352px, 38vw, 470px); display: flex; align-items: center; justify-content: center; gap: calc(.09 * var(--h)); }
+.devices img { flex: none; width: auto; height: var(--h); }
+.devices .watch { height: calc(.569 * var(--h)); }
 .try { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .news { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; width: 100%; }
 .news > div { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
@@ -75,7 +79,8 @@
   .head mark { padding-inline: 8px; letter-spacing: -.012em; }
   .head video { aspect-ratio: 2100 / 760; object-position: 50% 48%; }
   .try, .news, .event, .maker { grid-template-columns: 1fr; }
-  .try.flip .stack { order: 0; }
+  .devices { justify-content: flex-start; gap: 20px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .devices::-webkit-scrollbar { display: none; }
   .wall { gap: 14px 10px; } .wall button { font-size: 13px; }
   .wall img { border-radius: 11px; }
   .tabs button { padding-inline: 14px; font-size: 15px; }
@@ -112,18 +117,18 @@
     <h2 data-t="n1">Bottle feeding</h2>
     <p class="lede" data-t="n1t">Parents loved how easy it is to track breastfeeding with Feedr, and wanted something just as simple for bottles. Now it’s here: one tap is all it takes, in the app, in widgets or on Apple Watch.</p>
   </div>
-  <div class="duos one"><div class="duo"><img data-screen="DuoBottle" src="../assets/shots/en-US/DuoBottle.webp" alt="" width="760" height="1106"></div></div>
+  <img class="framed" data-screen="FrameBottle" src="../assets/shots/en-US/FrameBottle.webp" alt="" width="760" height="1059">
 </div>
-<div class="band try flip">
+<div class="band glance">
   <div class="stack">
     <h2 data-t="glance">One glance, even half asleep</h2>
     <p class="lede" data-t="glanceText">Check the last feeding right on your Lock Screen, Home Screen or Apple Watch.</p>
   </div>
-  <div class="duos">
-    <div class="duo"><img data-screen="DuoLock" src="../assets/shots/en-US/DuoLock.webp" alt="" width="760" height="1106"></div>
-    <img class="watch" data-screen="WatchFace" src="../assets/shots/en-US/WatchFace.webp" alt="" width="860" height="1500">
-    <div class="duo front"><img data-screen="DuoHome" src="../assets/shots/en-US/DuoHome.webp" alt="" width="760" height="1106"></div>
-    <div class="zoom"><img data-screen="WatchZoom" src="../assets/shots/en-US/WatchZoom.webp" alt="" width="500" height="500"></div>
+  <!-- Apple's frames, whole and unchanged, in their true relative size, the watch at least 200px high: Apple's marketing guidelines ask for that. -->
+  <div class="devices">
+    <img data-screen="FrameLock" src="../assets/shots/en-US/FrameLock.webp" alt="" width="760" height="1059">
+    <img data-screen="FrameHome" src="../assets/shots/en-US/FrameHome.webp" alt="" width="760" height="1059">
+    <img class="watch" data-screen="FrameWatch" src="../assets/shots/en-US/FrameWatch.webp" alt="" width="560" height="880">
   </div>
 </div></section>
 
@@ -204,7 +209,7 @@
 <script src="../assets/captions.js"></script>
 <script src="../texts/common.js?v=5"></script>
 <script src="../texts/preview.js?v=4"></script>
-<script src="../assets/site.js?v=5"></script>
+<script src="../assets/site.js?v=6"></script>
 <script src="../assets/reviews.js?v=2"></script>
 <script>
 // The wall picks the gallery's language only, so the page itself stays readable.
