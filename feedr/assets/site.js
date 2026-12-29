@@ -97,5 +97,5 @@ onLanguage.push(() => document.querySelectorAll("[data-shots]").forEach(drawShot
 
 // Looping videos stay on their still image for people who prefer less motion.
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("video[autoplay]").forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
+  document.querySelectorAll("video[autoplay]").forEach(v => { v.autoplay = false; v.pause(); });
 }
